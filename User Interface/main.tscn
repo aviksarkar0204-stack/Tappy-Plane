@@ -1,0 +1,130 @@
+[gd_scene load_steps=12 format=3 uid="uid://dlr0wbek4lmkb"]
+
+[ext_resource type="Script" uid="uid://cuhxlv2iikgki" path="res://Script/main.gd" id="1_wanc8"]
+[ext_resource type="LabelSettings" uid="uid://x15ogouhmqof" path="res://Resources/FontLabel.tres" id="2_2eu5l"]
+[ext_resource type="FontFile" uid="uid://cvna5w1a6mmgb" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_8i0wl"]
+[ext_resource type="PackedScene" uid="uid://vb02w8m6t4tt" path="res://Scene/paralax_bg.tscn" id="2_wanc8"]
+[ext_resource type="LabelSettings" uid="uid://tigtljlshphe" path="res://Resources/FontLabel28.tres" id="3_wquxm"]
+[ext_resource type="AudioStream" uid="uid://snqp2lskv7iy" path="res://assets/audio/bgm_menu.mp3" id="5_wquxm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wanc8"]
+font = ExtResource("2_8i0wl")
+font_size = 72
+font_color = Color(0.90335, 0.287694, 0, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 11
+shadow_color = Color(0, 0, 0, 0.854902)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8i0wl"]
+font = ExtResource("2_8i0wl")
+font_size = 50
+outline_size = 12
+outline_color = Color(0.508971, 0.575175, 1, 1)
+
+[sub_resource type="Animation" id="Animation_wquxm"]
+resource_name = "Blinking"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MarginContainer/Label:label_settings:outline_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.508971, 0.575175, 1, 1), Color(0.752658, 0.798184, 1, 1), Color(0.752658, 0.798184, 1, 1), Color(0.508971, 0.575175, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wanc8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MarginContainer/Label:label_settings:outline_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.508971, 0.575175, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qoi0w"]
+_data = {
+&"Blinking": SubResource("Animation_wquxm"),
+&"RESET": SubResource("Animation_wanc8")
+}
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_wanc8")
+
+[node name="ParalaxBg" parent="." instance=ExtResource("2_wanc8")]
+scale = Vector2(0.79, 0.79)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="GameTitle" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Tappy
+Plane"
+label_settings = SubResource("LabelSettings_wanc8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScoreName" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "Highest Score:"
+label_settings = ExtResource("3_wquxm")
+
+[node name="HighScoreNumber" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "0"
+label_settings = ExtResource("2_2eu5l")
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Press 
+Space to Play"
+label_settings = SubResource("LabelSettings_8i0wl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node" type="Node" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node"]
+libraries = {
+&"": SubResource("AnimationLibrary_qoi0w")
+}
+autoplay = "Blinking"
+
+[node name="MusicBackground" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_wquxm")
+autoplay = true

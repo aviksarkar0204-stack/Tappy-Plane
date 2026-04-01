@@ -1,0 +1,86 @@
+[gd_scene load_steps=7 format=3 uid="uid://dwd5ywj8ryxyk"]
+
+[ext_resource type="Script" uid="uid://cof14lqve8p5v" path="res://Script/game_over_ui.gd" id="1_bpsy3"]
+[ext_resource type="LabelSettings" uid="uid://tigtljlshphe" path="res://Resources/FontLabel28.tres" id="1_cbmos"]
+[ext_resource type="FontFile" uid="uid://cvna5w1a6mmgb" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_bpsy3"]
+[ext_resource type="AudioStream" uid="uid://buqrbgbwsfi4x" path="res://assets/audio/score.wav" id="4_clow3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_clow3"]
+font = ExtResource("2_bpsy3")
+font_size = 28
+font_color = Color(0.90335, 0.287694, 0, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 11
+shadow_color = Color(0, 0, 0, 0.854902)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3yaqf"]
+font = ExtResource("2_bpsy3")
+font_size = 47
+font_color = Color(1, 1, 1, 0.937255)
+outline_size = 12
+outline_color = Color(0.509286, 0.509286, 0.509286, 1)
+shadow_size = 11
+shadow_color = Color(0, 0, 0, 0.854902)
+
+[node name="GameOverUI" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_bpsy3")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+
+[node name="ScoreName" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Score:"
+label_settings = ExtResource("1_cbmos")
+
+[node name="ScoreNumber" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "0"
+label_settings = ExtResource("1_cbmos")
+
+[node name="GameOver" type="Label" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+text = "GameOver
+"
+label_settings = SubResource("LabelSettings_clow3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="pressSpace" type="Label" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+text = "Press 
+Space To 
+Start"
+label_settings = SubResource("LabelSettings_3yaqf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="delaytimer" type="Timer" parent="."]
+
+[node name="sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_clow3")
+
+[connection signal="timeout" from="delaytimer" to="." method="_on_delaytimer_timeout"]

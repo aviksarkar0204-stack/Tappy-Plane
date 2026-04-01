@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://3qbwqgpsqcnc"]
+
+[ext_resource type="Script" uid="uid://ct834dkb480eg" path="res://Script/pipes.gd" id="1_yeg0l"]
+[ext_resource type="PackedScene" uid="uid://b7yt5tc5jnmd3" path="res://Scene/lesar.tscn" id="1_ymuk8"]
+[ext_resource type="PackedScene" uid="uid://dxx2k3gqq0nc6" path="res://Scene/Pipe.tscn" id="2_yeg0l"]
+
+[node name="Pipes" type="Node2D"]
+script = ExtResource("1_yeg0l")
+
+[node name="Lesar" parent="." instance=ExtResource("1_ymuk8")]
+
+[node name="Lower" parent="." instance=ExtResource("2_yeg0l")]
+position = Vector2(0, 85)
+
+[node name="Upper" parent="." instance=ExtResource("2_yeg0l")]
+position = Vector2(0, -85)
+rotation = -3.14159
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(197, 0)
+
+[connection signal="body_entered" from="Lesar" to="." method="_on_lesar_body_entered"]
+[connection signal="body_entered" from="Lower" to="." method="_on_pipe_body_entered"]
+[connection signal="body_entered" from="Upper" to="." method="_on_pipe_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

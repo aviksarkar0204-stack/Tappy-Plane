@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxx2k3gqq0nc6"]
+
+[ext_resource type="Texture2D" uid="uid://bm7f3k1ckl2h0" path="res://assets/pipes/pipe.png" id="1_1adrp"]
+
+[node name="Pipe" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_1adrp")
+centered = false
+offset = Vector2(-35, 0)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(-2, -221)
+polygon = PackedVector2Array(-14, 221, -14, 227, -12, 228, -12, 238, -19, 238, -22, 238, -22, 259, -22, 278, -16, 280, -16, 282, -23, 282, -23, 291, -33, 291, -33, 363, -33, 851, 37, 851, 37, 736.913, 37, 290, 27, 290, 27, 283, 21, 282, 21, 280, 26, 278, 26, 239, 17, 238, 16, 228, 18, 228, 18, 221)

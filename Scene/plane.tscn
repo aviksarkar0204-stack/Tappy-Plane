@@ -1,0 +1,117 @@
+[gd_scene load_steps=13 format=3 uid="uid://ctnaqewr3xiaa"]
+
+[ext_resource type="Script" uid="uid://8fho764desjl" path="res://Script/plane.gd" id="1_bo36x"]
+[ext_resource type="Texture2D" uid="uid://0evjp4b3bf7j" path="res://assets/plane/planes_sheet.png" id="1_mjhye"]
+[ext_resource type="AudioStream" uid="uid://dwqfprf82enwl" path="res://assets/audio/engine.mp3" id="3_7f7or"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo36x"]
+atlas = ExtResource("1_mjhye")
+region = Rect2(0, 0, 88, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f7or"]
+atlas = ExtResource("1_mjhye")
+region = Rect2(88, 0, 88, 73)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8plv"]
+atlas = ExtResource("1_mjhye")
+region = Rect2(176, 0, 88, 73)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cvfkx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bo36x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7f7or")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8plv")
+}],
+"loop": true,
+"name": &"Flying",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5jrw6"]
+radius = 20.0
+height = 66.0
+
+[sub_resource type="Animation" id="Animation_bo36x"]
+resource_name = "Jump"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.436332, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_7f7or"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_n8plv"]
+resource_name = "idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.436332]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cvfkx"]
+_data = {
+&"Jump": SubResource("Animation_bo36x"),
+&"RESET": SubResource("Animation_7f7or"),
+&"idle": SubResource("Animation_n8plv")
+}
+
+[node name="Plane" type="CharacterBody2D"]
+script = ExtResource("1_bo36x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_cvfkx")
+animation = &"Flying"
+autoplay = "Flying"
+frame_progress = 0.300955
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+scale = Vector2(0.75, 0.75)
+shape = SubResource("CapsuleShape2D_5jrw6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_cvfkx")
+}
+
+[node name="EngineSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_7f7or")
+volume_db = -5.0
+autoplay = true

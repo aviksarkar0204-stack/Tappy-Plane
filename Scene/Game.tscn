@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://cmgsyuox6mscv"]
+
+[ext_resource type="PackedScene" uid="uid://ctnaqewr3xiaa" path="res://Scene/plane.tscn" id="1_6igcf"]
+[ext_resource type="Script" uid="uid://bammy4eu0ufmg" path="res://Script/game.gd" id="1_ou18a"]
+[ext_resource type="PackedScene" uid="uid://dwd5ywj8ryxyk" path="res://User Interface/game_over_ui.tscn" id="2_mopgc"]
+[ext_resource type="PackedScene" uid="uid://dvylyn406i18t" path="res://Scene/barrier.tscn" id="2_u6khg"]
+[ext_resource type="PackedScene" uid="uid://vb02w8m6t4tt" path="res://Scene/paralax_bg.tscn" id="3_ivtx6"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_ou18a")
+
+[node name="GameOverUI" type="CanvasLayer" parent="."]
+
+[node name="GameOverUI" parent="GameOverUI" instance=ExtResource("2_mopgc")]
+
+[node name="ParalaxBg" parent="." instance=ExtResource("3_ivtx6")]
+scale = Vector2(0.79, 0.79)
+
+[node name="Plane" parent="." instance=ExtResource("1_6igcf")]
+position = Vector2(50, 153)
+
+[node name="Barrier" parent="." instance=ExtResource("2_u6khg")]
+
+[node name="PipeHolder" type="Node" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.5
+autostart = true
+
+[node name="UpperPoint" type="Marker2D" parent="."]
+position = Vector2(606, 175)
+
+[node name="LowerPoint" type="Marker2D" parent="."]
+position = Vector2(606, 626)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
